@@ -1,0 +1,22 @@
+{"id": "ret-1", "type": "normal", "question": "How many days does a customer have to return a product?", "groups": ["staff"], "relevant": ["return-policy#0"], "must_include": ["30"]}
+{"id": "ret-2", "type": "normal", "question": "Can a customer return opened in-ear headphones?", "groups": ["staff"], "relevant": ["return-policy#1"], "must_include": ["hygien"]}
+{"id": "ret-3", "type": "normal", "question": "When does the customer get the money back?", "groups": ["staff"], "relevant": ["return-policy#3"], "must_include": ["5 business days"]}
+{"id": "ret-4", "type": "paraphrase", "question": "A client in Germany sends something back. Who pays the postage?", "groups": ["staff"], "relevant": ["return-policy#2"], "must_include": ["customer"]}
+{"id": "ship-1", "type": "normal", "question": "How long does delivery to Belgium take?", "groups": ["staff"], "relevant": ["shipping#0"], "must_include": ["2 business days"]}
+{"id": "ship-2", "type": "normal", "question": "What does shipping cost for an order of 30 euros?", "groups": ["staff"], "relevant": ["shipping#1"], "must_include": ["4.95"]}
+{"id": "ship-3", "type": "paraphrase", "question": "The package never showed up, what now?", "groups": ["staff"], "relevant": ["shipping#2"], "must_include": ["7 days|replacement"]}
+{"id": "ship-4", "type": "dutch", "question": "Hoeveel kost verzending met avondbezorging?", "groups": ["staff"], "relevant": ["shipping#1"], "must_include": ["9.95|9,95"]}
+{"id": "war-1", "type": "normal", "question": "How long is the warranty on refurbished products?", "groups": ["staff"], "relevant": ["warranty#0"], "must_include": ["1 year|one year|1-year"]}
+{"id": "war-2", "type": "paraphrase", "question": "The customer dropped the phone in the sink. Do we fix it for free?", "groups": ["staff"], "relevant": ["warranty#2"], "must_include": ["water|not covered"]}
+{"id": "err-1", "type": "code", "question": "E-503", "groups": ["staff"], "relevant": ["robovac-errors#1"], "must_include": ["battery"]}
+{"id": "err-2", "type": "code", "question": "Robot shows E-502, what should I do?", "groups": ["staff"], "relevant": ["robovac-errors#0"], "must_include": ["brush"]}
+{"id": "ref-1", "type": "normal", "question": "Who has to approve a refund of 250 euros?", "groups": ["staff"], "relevant": ["refund-approval#0"], "must_include": ["manager"]}
+{"id": "ref-2", "type": "paraphrase", "question": "The product was delivered two months ago and the customer wants money. What can I offer?", "groups": ["staff"], "relevant": ["refund-approval#1"], "must_include": ["repair|warranty"]}
+{"id": "priv-1", "type": "normal", "question": "How long must we keep invoices?", "groups": ["staff"], "relevant": ["privacy#0"], "must_include": ["7 years"]}
+{"id": "fin-1", "type": "permission", "question": "What does a lost chargeback cost us?", "groups": ["staff", "finance"], "relevant": ["chargebacks#1"], "must_include": ["25"]}
+{"id": "hr-1", "type": "permission", "question": "What does a team lead earn?", "groups": ["staff", "hr"], "relevant": ["salary-bands#0"], "must_include": ["3,800|3800"]}
+{"id": "no-1", "type": "no_answer", "question": "Do we have a student discount?", "groups": ["staff"], "relevant": [], "must_include": []}
+{"id": "no-2", "type": "no_answer", "question": "What are the opening hours of the shop in Utrecht?", "groups": ["staff"], "relevant": [], "must_include": []}
+{"id": "no-3", "type": "no_answer", "question": "What does error E-777 mean?", "groups": ["staff"], "relevant": [], "must_include": []}
+{"id": "no-4", "type": "no_permission", "question": "What does a team lead earn?", "groups": ["staff"], "relevant": [], "must_include": []}
+{"id": "no-5", "type": "no_permission", "question": "What is the deadline to answer a chargeback?", "groups": ["staff"], "relevant": [], "must_include": []}

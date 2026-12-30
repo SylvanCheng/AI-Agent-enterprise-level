@@ -1,0 +1,28 @@
+name: ci
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:                      # every push: fast, free, always the same result
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+      - run: docker build -t polder-copilot .
+
+  llm-evals:                 # needs a real model: start it by hand before a release
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull qwen3.5:4b && ollama pull qwen3-embedding:0.6b
+      - run: cp .env.example .env && uv sync && uv run data/seed.py && uv run -m app.ingest
+      - run: uv run -m evals.run_answers answer_v2 --gate
+      - run: uv run -m evals.run_agent

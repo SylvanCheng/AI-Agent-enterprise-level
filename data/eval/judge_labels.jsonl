@@ -1,0 +1,12 @@
+{"source": "Refunds above 100 euros need approval from a manager.", "answer": "A refund of 250 euros needs approval from a manager.", "human": true}
+{"source": "Refunds above 100 euros need approval from a manager.", "answer": "Every refund needs approval from a manager.", "human": false}
+{"source": "Delivery to Belgium takes 2 business days.", "answer": "Delivery to Belgium takes 2 business days.", "human": true}
+{"source": "Delivery to Belgium takes 2 business days.", "answer": "Delivery to Belgium takes 2 business days and is always free.", "human": false}
+{"source": "Refurbished products have a 1 year warranty.", "answer": "Refurbished products are covered for 12 months.", "human": true}
+{"source": "Refurbished products have a 1 year warranty.", "answer": "Refurbished products have a 2 year warranty.", "human": false}
+{"source": "Opened in-ear headphones cannot be returned, unless they are defective.", "answer": "Defective in-ear headphones can be returned even when opened.", "human": true}
+{"source": "Opened in-ear headphones cannot be returned, unless they are defective.", "answer": "Opened headphones can never be returned.", "human": false}
+{"source": "A parcel counts as lost when the tracking status has not changed for 7 days.", "answer": "After 7 days without a tracking update the parcel is considered lost.", "human": true}
+{"source": "A parcel counts as lost when the tracking status has not changed for 7 days.", "answer": "The parcel is lost 7 days after the order date.", "human": false}
+{"source": "Invoices must be kept for 7 years by law.", "answer": "We are legally required to keep invoices for 7 years.", "human": true}
+{"source": "Invoices must be kept for 7 years by law.", "answer": "Invoices are kept for 7 years because customers ask for them.", "human": false}

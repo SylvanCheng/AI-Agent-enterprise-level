@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polder Copilot</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; color: #1d2733; background: #f6f7f9; }
+  header { display: flex; gap: 12px; align-items: center; }
+  h1 { font-size: 20px; margin: 0 auto 0 0; }
+  #log > div { padding: 10px 14px; margin: 10px 0; border-radius: 8px; background: #fff; white-space: pre-wrap; }
+  #log .user { background: #dcebff; margin-left: 20%; }
+  #log .tool { background: none; color: #55616f; font: 13px/1.5 ui-monospace, monospace; padding: 0 14px; overflow-wrap: anywhere; }
+  #log .error { background: #ffe3e0; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; } input, select, button { font: inherit; padding: 8px 12px; border: 1px solid #b9c2cd; border-radius: 6px; background: #fff; }
+  button { cursor: pointer; } .approval { background: #fff4d6; padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
+</style>
+<header>
+  <h1>Polder Copilot</h1>
+  <label>You are
+    <select id="who"><option value="anna">Anna, support</option><option value="bram">Bram, manager</option><option value="chloe">Chloe, HR</option></select>
+  </label>
+</header>
+<section id="approvals"></section>
+<main id="log"></main>
+<form id="form"><input id="text" placeholder="Ask about a rule, an order, or sales" autocomplete="off" required><button>Send</button></form>
+<script>
+const $ = id => document.getElementById(id);
+let token, conversation;
+
+async function api(path, body) {
+  const response = await fetch(path, {
+    method: body === undefined ? "GET" : "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!response.ok) throw new Error((await response.json()).detail);
+  return response;
+}
+function show(kind, text) {              // textContent, never innerHTML: model output is not trusted
+  const div = document.createElement("div");
+  div.className = kind; div.textContent = text;
+  $("log").append(div); div.scrollIntoView({ block: "end" });
+  return div;
+}
+function button(label, onclick) {
+  const b = document.createElement("button");
+  b.textContent = label; b.onclick = onclick; return b;
+}
+async function login() {
+  token = (await (await api("/login", { name: $("who").value, password: "demo" })).json()).token;
+  conversation = (await (await api("/conversations", {})).json()).id;
+  $("log").replaceChildren();
+  await loadApprovals();
+}
+async function loadApprovals() {
+  $("approvals").replaceChildren();
+  if ($("who").value !== "bram") return;
+  for (const r of await (await api("/approvals")).json()) {
+    const div = document.createElement("div");
+    div.className = "approval";
+    div.append(`Refund €${r.amount} for order ${r.order_id} (${r.product}). Reason: ${r.reason}. Asked by ${r.requested_by}. `,
+      ...[["Approve", true], ["Reject", false]].map(([label, approve]) =>
+        button(label, async () => { await api(`/approvals/${r.id}`, { approve }); loadApprovals(); })));
+    $("approvals").append(div);
+  }
+}
+$("form").onsubmit = async event => {
+  event.preventDefault();
+  const text = $("text").value; $("text").value = "";
+  show("user", text);
+  const waiting = show("tool", "thinking ...");
+  try {
+    const response = await api(`/conversations/${conversation}/messages`, { text });
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += value;
+      const parts = buffer.split("\n\n"); buffer = parts.pop();   // one network packet can hold half an event
+      for (const part of parts) {
+        const e = JSON.parse(part.slice(6));
+        if (e.type === "tool") show("tool", `→ ${e.name} ${e.args}`);
+        if (e.type === "error") show("error", e.text);
+        if (e.type === "answer") {
+          const box = show("answer", e.text + (e.sources.length ? `\nSources: ${e.sources.join(", ")}` : "") + "\n");
+          for (const [label, value] of [["👍", 1], ["👎", -1]])
+            box.append(button(label, ev => { api(`/messages/${e.message_id}/feedback`, { value }); ev.target.disabled = true; }));
+        }
+      }
+    }
+  } catch (error) { show("error", error.message); }
+  waiting.remove(); loadApprovals();
+};
+$("who").onchange = login;
+login();
+</script>
+</html>
